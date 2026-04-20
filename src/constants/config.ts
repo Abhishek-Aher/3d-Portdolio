@@ -40,13 +40,13 @@ type TConfig = {
 
 export const config: TConfig = {
   html: {
-    title: "John Doe — 3D Portfolio",
-    fullName: "John Doe",
-    email: "johndoe@mail.com",
+    title: "Abhishek Aher — 3D Portfolio",
+    fullName: "Abhishek Aher",
+    email: "abhishek@email.com",
   },
   hero: {
-    name: "John Doe",
-    p: ["I develop 3D visuals, user", "interfaces and web applications"],
+    name: "Abhishek Aher",
+    p: ["I am Full Stack Developer", "I create Websites & Apps"],
   },
   contact: {
     p: "Get in touch",
@@ -66,12 +66,8 @@ export const config: TConfig = {
   sections: {
     about: {
       p: "Introduction",
-      h2: "Overview.",
-      content: `I'm a skilled software developer with experience in TypeScript and
-      JavaScript, and expertise in frameworks like React, Node.js, and
-      Three.js. I'm a quick learner and collaborate closely with clients to
-      create efficient, scalable, and user-friendly solutions that solve
-      real-world problems. Let's work together to bring your ideas to life!`,
+      h2: "About Me.",
+      content: `I'm a passionate Full Stack Developer with expertise in building immersive websites and applications. I also create engaging content related to gaming and technology. Let's collaborate to bring your vision to life!`,
     },
     experience: {
       p: "What I have done so far",
@@ -84,11 +80,7 @@ export const config: TConfig = {
     works: {
       p: "My work",
       h2: "Projects.",
-      content: `Following projects showcases my skills and experience through
-    real-world examples of my work. Each project is briefly described with
-    links to code repositories and live demos in it. It reflects my
-    ability to solve complex problems, work with different technologies,
-    and manage projects effectively.`,
+      content: `Here are some of my featured projects that showcase my skills and experience. Each project includes links to the code and live demos.`,
     },
   },
 };

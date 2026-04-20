@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #2d3561 0%, #4a569d 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .calculator {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            width: 470px;
+        }
+        #display {
+            width: 100%;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 3rem;
+            text-align: right;
+            padding: 10px 20px;
+            margin-bottom: 20px;
+            outline: none;
+        }
+        .rate-info {
+            color: #aaa;
+            font-size: 0.9rem;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 80px);
+            grid-template-rows: repeat(5, 80px);
+            gap: 10px;
+        }
+        .zero {
+            grid-column: 1 / span 2;
+            width: 170px;
+        }
+        .buttons button:nth-child(7) { grid-column: 4; grid-row: 1; }
+        .buttons button:nth-child(11) { grid-column: 4; grid-row: 2; }
+        .buttons button:nth-child(15) { grid-column: 4; grid-row: 3; }
+        .buttons button:nth-child(18) { grid-column: 4; grid-row: 4; }
+        .buttons button:nth-child(19) { grid-column: 4; grid-row: 5; }
+        button {
+            width: 80px;
+            height: 80px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        button:hover {
+            transform: scale(1.05);
+        }
+        button:active {
+            transform: scale(0.95);
+        }
+        .number {
+            background: rgba(255, 255, 255, 0.15);
+            color: #fff;
+        }
+        .number:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+        .operator {
+            background: #ff9500;
+            color: #fff;
+        }
+        .operator:hover {
+            background: #ffaa33;
+        }
+        .clear {
+            background: #ff3b30;
+            color: #fff;
+        }
+        .clear:hover {
+            background: #ff5545;
+        }
+        .equals {
+            background: #34c759;
+            color: #fff;
+        }
+        .equals:hover {
+            background: #48d86a;
+        }
+        .usd {
+            background: #007aff;
+            color: #fff;
+        }
+        .usd:hover {
+            background: #3395ff;
+        }
+        .percent {
+            background: #5856d6;
+            color: #fff;
+        }
+        .percent:hover {
+            background: #7d7aff;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <div class="rate-info" id="rateInfo">Loading USD rate...</div>
+        <input type="text" id="display" readonly>
+        <div class="buttons">
+            <button class="clear" onclick="clearDisplay()">C</button>
+            <button class="usd" onclick="convertToUSD()">$</button>
+            <button class="percent" onclick="calculatePercentage()">%</button>
+            <button class="number" onclick="appendNumber('7')">7</button>
+            <button class="number" onclick="appendNumber('8')">8</button>
+            <button class="number" onclick="appendNumber('9')">9</button>
+            <button class="operator" onclick="appendOperator('+')">+</button>
+            <button class="number" onclick="appendNumber('4')">4</button>
+            <button class="number" onclick="appendNumber('5')">5</button>
+            <button class="number" onclick="appendNumber('6')">6</button>
+            <button class="operator" onclick="appendOperator('-')">-</button>
+            <button class="number" onclick="appendNumber('1')">1</button>
+            <button class="number" onclick="appendNumber('2')">2</button>
+            <button class="number" onclick="appendNumber('3')">3</button>
+            <button class="operator" onclick="appendOperator('*')">×</button>
+            <button class="number zero" onclick="appendNumber('0')">0</button>
+            <button class="number" onclick="appendNumber('.')">.</button>
+            <button class="operator" onclick="appendOperator('/')">/</button>
+            <button class="equals" onclick="calculate()">=</button>
+        </div>
+    </div>
+
+    <script>
+        const display = document.getElementById('display');
+        const rateInfo = document.getElementById('rateInfo');
+        let usdRate = 1;
+
+        async function fetchUSDRate() {
+            try {
+                const response = await fetch('https://api.exchangerate-api.com/v4/latest/USD');
+                const data = await response.json();
+                usdRate = data.rates.INR || 83;
+                rateInfo.textContent = `1 USD = ${usdRate.toFixed(2)} INR`;
+            } catch {
+                rateInfo.textContent = 'Rate unavailable';
+                usdRate = 83;
+            }
+        }
+        fetchUSDRate();
+
+        function appendNumber(num) {
+            if (display.value === 'Error') {
+                display.value = '';
+            }
+            if (num === '.' && display.value.includes('.')) return;
+            display.value += num;
+        }
+
+        function appendOperator(op) {
+            if (display.value === 'Error') {
+                display.value = '';
+            }
+            if (display.value === '' && op !== '-') return;
+            const lastChar = display.value.slice(-1);
+            if (['+', '-', '*', '/'].includes(lastChar)) {
+                display.value = display.value.slice(0, -1) + op;
+            } else {
+                display.value += op;
+            }
+        }
+
+        function calculatePercentage() {
+            try {
+                if (display.value === '' || display.value === 'Error') return;
+                const value = parseFloat(display.value);
+                if (isNaN(value)) return;
+                const percent = value / 100;
+                display.value = percent;
+            } catch {
+                display.value = 'Error';
+            }
+        }
+
+        function clearDisplay() {
+            display.value = '';
+        }
+
+        function calculate() {
+            try {
+                if (display.value === '') return;
+                let result = eval(display.value.replace(/×/g, '*'));
+                display.value = Number.isInteger(result) ? result : result.toFixed(2);
+            } catch {
+                display.value = 'Error';
+            }
+        }
+
+        function convertToUSD() {
+            try {
+                if (display.value === '' || display.value === 'Error') return;
+                const value = parseFloat(display.value);
+                if (isNaN(value)) return;
+                const multiplied = value * usdRate;
+                display.value = Number.isInteger(multiplied) ? multiplied : multiplied.toFixed(2);
+                rateInfo.textContent = `× ${usdRate.toFixed(2)}`;
+            } catch {
+                display.value = 'Error';
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key >= '0' && e.key <= '9') appendNumber(e.key);
+            if (e.key === '.') appendNumber('.');
+            if (e.key === '+' || e.key === '-' || e.key === '*' || e.key === '/') appendOperator(e.key);
+            if (e.key === 'Enter' || e.key === '=') calculate();
+            if (e.key === 'Escape') clearDisplay();
+            if (e.key === 'Backspace') display.value = display.value.slice(0, -1);
+            if (e.key === '$' || e.key === 'r') convertToUSD();
+        });
+    </script>
+</body>
+</html>

@@ -16,6 +16,7 @@ const ProjectCard: React.FC<{ index: number } & TProject> = ({
   tags,
   image,
   sourceCodeLink,
+  demoLink,
 }) => {
   return (
     <motion.div variants={fadeIn("up", "spring", index * 0.5, 0.75)}>
@@ -32,8 +33,17 @@ const ProjectCard: React.FC<{ index: number } & TProject> = ({
               src={image}
               alt={name}
               className="h-full w-full rounded-2xl object-cover"
+              onClick={() => demoLink && window.open(demoLink, "_blank")}
             />
-            <div className="card-img_hover absolute inset-0 m-3 flex justify-end">
+            <div className="card_img_hover absolute inset-0 m-3 flex justify-between opacity-0 hover:opacity-100 transition-opacity">
+              {demoLink && (
+                <div 
+                  onClick={() => window.open(demoLink, "_blank")}
+                  className="black-gradient flex h-10 w-10 cursor-pointer items-center justify-center rounded-full"
+                >
+                  <span className="text-white text-xs font-bold">VIEW</span>
+                </div>
+              )}
               <div
                 onClick={() => window.open(sourceCodeLink, "_blank")}
                 className="black-gradient flex h-10 w-10 cursor-pointer items-center justify-center rounded-full"
@@ -68,22 +78,13 @@ const Works = () => {
     <>
       <Header useMotion={true} {...config.sections.works} />
 
-      <div className="flex w-full">
-        <motion.p
-          variants={fadeIn("", "", 0.1, 1)}
-          className="text-secondary mt-3 max-w-3xl text-[17px] leading-[30px]"
-        >
-          {config.sections.works.content}
-        </motion.p>
-      </div>
-
-      <div className="mt-20 flex flex-wrap gap-7">
+      <div className="flex w-full flex-wrap gap-7 px-0 xl:flex-row xl:px-20">
         {projects.map((project, index) => (
-          <ProjectCard key={`project-${index}`} index={index} {...project} />
+          <ProjectCard key={project.name} index={index} {...project} />
         ))}
       </div>
     </>
   );
 };
 
-export default SectionWrapper(Works, "");
+export default SectionWrapper(Works, "work");

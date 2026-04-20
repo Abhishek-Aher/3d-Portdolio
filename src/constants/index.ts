@@ -207,58 +207,16 @@ const testimonials: TTestimonial[] = [
 
 const projects: TProject[] = [
   {
-    name: "Car Rent",
+    name: "Tic-tac-toe",
     description:
-      "Web-based platform that allows users to search, book, and manage car rentals from various providers, providing a convenient and efficient solution for transportation needs.",
+      "A classic Tic-tac-toe game with score tracking and series wins. Features smooth animations and confetti effects.",
     tags: [
       {
-        name: "react",
+        name: "javascript",
         color: "blue-text-gradient",
       },
       {
-        name: "mongodb",
-        color: "green-text-gradient",
-      },
-      {
-        name: "tailwind",
-        color: "pink-text-gradient",
-      },
-    ],
-    image: carrent,
-    sourceCodeLink: "https://github.com/",
-  },
-  {
-    name: "Job IT",
-    description:
-      "Web application that enables users to search for job openings, view estimated salary ranges for positions, and locate available jobs based on their current location.",
-    tags: [
-      {
-        name: "react",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "restapi",
-        color: "green-text-gradient",
-      },
-      {
-        name: "scss",
-        color: "pink-text-gradient",
-      },
-    ],
-    image: jobit,
-    sourceCodeLink: "https://github.com/",
-  },
-  {
-    name: "Trip Guide",
-    description:
-      "A comprehensive travel booking platform that allows users to book flights, hotels, and rental cars, and offers curated recommendations for popular destinations.",
-    tags: [
-      {
-        name: "nextjs",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "supabase",
+        name: "html",
         color: "green-text-gradient",
       },
       {
@@ -266,8 +224,53 @@ const projects: TProject[] = [
         color: "pink-text-gradient",
       },
     ],
+    image: carrent,
+    sourceCodeLink: "https://github.com/Abhishek-Aher",
+    demoLink: "/tic-tac-toe.html",
+  },
+  {
+    name: "Calculator",
+    description:
+      "A modern calculator app with sleek design. Features standard operations and keyboard support.",
+    tags: [
+      {
+        name: "javascript",
+        color: "blue-text-gradient",
+      },
+      {
+        name: "html",
+        color: "green-text-gradient",
+      },
+      {
+        name: "css",
+        color: "pink-text-gradient",
+      },
+    ],
+    image: jobit,
+    sourceCodeLink: "https://github.com/Abhishek-Aher",
+    demoLink: "/calculator.html",
+  },
+  {
+    name: "SpaceMango",
+    description:
+      "Gaming content channel featuring games, gameplay videos and entertainment. Subscribe for regular gaming content.",
+    tags: [
+      {
+        name: "gaming",
+        color: "blue-text-gradient",
+      },
+      {
+        name: "youtube",
+        color: "green-text-gradient",
+      },
+      {
+        name: "content",
+        color: "pink-text-gradient",
+      },
+    ],
     image: tripguide,
-    sourceCodeLink: "https://github.com/",
+    sourceCodeLink: "https://www.youtube.com/@SpaceMangoGaming",
+    demoLink: "https://www.youtube.com/@SpaceMangoGaming",
   },
 ];
 
